@@ -7,6 +7,19 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Risk scoring thresholds
+    risk.low_threshold: 30
+    risk.high_threshold: 70
+    
+    # Velocity thresholds
+    risk.velocity.high: 5
+    risk.velocity.extreme: 10
+    
+    # Email blacklist as array
+    risk.email.blacklist: ['mailinator.com', 'guerrillamail.com', 'tempmail.com', '10minutemail.com']
+    
+    # Amount limits
+    risk.max_amount: 10000
 
 services:
     # default configuration for services in *this* file
@@ -21,3 +34,18 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+        # Register all rules automatically
+    App\Rule\EmailReputationRule:
+        tags: ['app.rule']
+        
+    App\Rule\VelocityRule:
+        tags: ['app.rule']
+    
+    # Risk scoring engine with all tagged rules
+    App\Service\RiskScoringEngine:
+        arguments:
+            $rules: !tagged_iterator app.rule
+
+    App\Service\RiskConfiguration:
+        arguments:
+            $params: '@parameter_bag'

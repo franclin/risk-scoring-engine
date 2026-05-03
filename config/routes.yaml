@@ -8,4 +8,16 @@
 #   bin/console debug:router
 
 controllers:
-    resource: routing.controllers
+    resource: ../src/Controller/
+    type: attribute
+
+# config/routes.yaml
+submit_transaction:
+    path: /api/transactions
+    controller: App\Controller\TransactionController::submit
+    methods: POST
+
+get_transaction:
+    path: /api/transactions/{uuid}
+    controller: App\Controller\TransactionController::getTransaction
+    methods: GET
