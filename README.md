@@ -104,7 +104,10 @@ POST /api/transactions
    ```bash
    php -S localhost:8000 -t public
    ```
-
+8. **Start the consumer in a separate tab**
+   ```bash
+   php bin/console messenger:consume async -vv
+   ```
 ## Usage
 
 ### Submit a Transaction
